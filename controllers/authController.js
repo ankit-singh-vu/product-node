@@ -11,7 +11,11 @@ exports.login= async (req,res) => {
     let isMatch = await bcrypt.compare(password, user.password);
 
     if(isMatch){
-        let accesToken = jwt.sign(user, process.env.JWT_SIGNATURE)
+        let user_payload= {
+            name : user.name,
+            email : user.email,
+        }
+        let accesToken = jwt.sign(user_payload, process.env.JWT_SIGNATURE)
 
         res.json({
             message: "login",

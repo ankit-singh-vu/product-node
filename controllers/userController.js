@@ -1,25 +1,25 @@
 let userModel = require("../models/userModel")
 let bcrypt =  require("bcrypt")
-exports.getAll= async (req,res) => {
+exports.getAll= async (req, res) => {
     console.log("getAll")
-    let user = await userModel.find()
+    let user = await userModel.find().select("-password").lean()
     res.json({
         message: "getAll",
         data : user
     })
 }
 
-exports.getOne= async (req,res) => {
+exports.getOne= async (req, res) => {
     console.log("getOne")
     let id = req.params.id;
-    let user = await userModel.findById(id)
+    let user = await userModel.findById(id).select("-password").lean()
     res.json({
         message: "getOne",
         data : user
     })
 }
 
-exports.deleteOne= async (req,res) => {
+exports.deleteOne= async (req, res) => {
     console.log("deleteOne")
     let id = req.params.id;
     let user = await userModel.deleteOne({
@@ -31,7 +31,7 @@ exports.deleteOne= async (req,res) => {
     })
 }
 
-exports.create= async (req,res) => {
+exports.create= async (req, res) => {
     console.log("req.body", req.body)
     console.log("create")
     let {name, email, password } = req.body;
@@ -44,7 +44,7 @@ exports.create= async (req,res) => {
     })
 }
 
-exports.updateOne= async (req,res) => {
+exports.updateOne= async (req, res) => {
     console.log("updateOne")
     let id = req.params.id;
     let {name, email } = req.body;
