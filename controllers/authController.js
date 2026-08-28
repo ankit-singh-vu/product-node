@@ -8,6 +8,13 @@ exports.login= async (req,res) => {
     let user = await userModel.findOne({
         email: email
     }).lean()
+
+    if (!user) {
+        return res.status(401).json({
+            message: "Invalid email or password"
+        });
+    }
+
     let isMatch = await bcrypt.compare(password, user.password);
 
     if(isMatch){
@@ -15,12 +22,12 @@ exports.login= async (req,res) => {
             name : user.name,
             email : user.email,
         }
-        let accesToken = jwt.sign(user_payload, process.env.JWT_SIGNATURE)
+        let accessToken = jwt.sign(user_payload, process.env.JWT_SIGNATURE)
 
         res.json({
             message: "login",
             data : {
-                accesToken: accesToken
+                accessToken: accessToken
             }
         })
     }else{
